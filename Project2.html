@@ -1,1 +1,28 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load a beautiful font (Cormorant Garamond for elegance) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Define custom Tailwind configurations for the colorful aesthetic */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif-elegant': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // New Colorful Palette: Emerald and Copper/Rose Gold
+                        'primary-emerald': '#2a9d8f',   /* Deep Emerald: Used for main names and button */
+                        'accent-copper': '#B87333',     /* Rose Gold/Copper: Used for labels and accents */
+                        'light-bg': '#f7fdfc',          /* Very light off-white/greenish background */
+                    }
+                }
+            }
+        }
