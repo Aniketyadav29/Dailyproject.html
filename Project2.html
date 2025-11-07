@@ -26,3 +26,94 @@
                 }
             }
         }
+
+        /* General Body Styling */
+        body {
+            /* Using the new light-bg color for a touch of vibrancy */
+            background-color: #4f26f6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+
+        /* Responsive Background/Box */
+        .card-container {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            background-color: rgb(74, 180, 13)87, 17, 17);
+        }
+
+        /* The dividing lines for a classic touch */
+        .divider {
+            height: 1px;
+            width: 100px;
+            /* Changed to the accent copper color */
+            background-color: #B87333; 
+            margin: 20px auto;
+        }
+
+        /* Optional: Subtle animation for a sophisticated feel */
+        .fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-light-bg">
+
+    <div class="card-container max-w-lg w-full rounded-xl overflow-hidden text-center p-8 sm:p-12 lg:p-16 fade-in border border-accent-copper">
+
+        <p class="text-lg font-serif-elegant text-accent-copper mb-2">The honor of your presence is requested at the wedding of</p>
+
+        <!-- Names Section -->
+        <h1 class="text-6xl sm:text-7xl font-serif-elegant font-bold text-primary-emerald tracking-wider my-4">
+            Aniket
+        </h1>
+        <p class="text-4xl font-serif-elegant text-accent-copper my-2">&amp;</p>
+        <h1 class="text-6xl sm:text-7xl font-serif-elegant font-bold text-primary-emerald tracking-wider mb-8">
+            Anupam
+        </h1>
+
+        <div class="divider"></div>
+
+        <!-- Details Section -->
+        <div class="space-y-6 text-gray-700">
+            <div class="font-sans">
+                <p class="text-xl font-semibold mb-2 text-accent-copper">When</p>
+                <p class="text-2xl font-serif-elegant font-bold">Saturday, October 12, 2026</p>
+                <p class="text-lg">At 4:00 in the Evening</p>
+            </div>
+
+            <div class="font-sans">
+                <p class="text-xl font-semibold mb-2 text-accent-copper">Where</p>
+                <p class="text-2xl font-serif-elegant font-bold">The Grand Ballroom Estate</p>
+                <p class="text-lg">1400 Royal Gardens Road, Pinehurst</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- RSVP/Closing Section -->
+        <div class="mt-8 text-gray-700">
+            <p class="text-md font-sans mb-4">Dinner, dancing, and celebrations to follow.</p>
+            <button onclick="document.getElementById('rsvp-message').classList.toggle('hidden')"
+                    class="bg-primary-emerald text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out hover:bg-opacity-90 shadow-lg hover:shadow-xl text-lg tracking-wider">
+                RSVP Now
+            </button>
+        </div>
+
+        <!-- Message Box (Instead of alert()) -->
+        <div id="rsvp-message" class="mt-6 p-4 bg-primary-emerald bg-opacity-10 text-primary-emerald border border-primary-emerald rounded-lg hidden">
+            <p class="font-sans text-sm">Please note: This is a static demo. In a real application, this button would link to an RSVP form!</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
