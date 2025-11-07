@@ -1,1 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विवाह निमंत्रण</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Noto Sans Devanagari for beautiful Hindi typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define custom Tailwind configurations */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        /* Using Noto Sans Devanagari for all text for consistent Devanagari rendering */
+                        'serif-elegant': ['"Noto Sans Devanagari"', 'serif'],
+                        'sans': ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Colorful Palette: Emerald and Copper/Rose Gold
+                        'primary-emerald': '#2a9d8f',   /* गहरा पन्ना हरा */
+                        'accent-copper': '#B87333',     /* रोज़ गोल्ड/तांबा */
+                        'light-bg': '#f7fdfc',          /* हल्का पृष्ठभूमि रंग */
+                    }
+                }
+            }
+        }
 
+        /* General Body Styling */
+        body {
+            background-color: #250faf;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Apply the Noto Sans Devanagari font */
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            color: #09a3ac;
+        }
+
+        /* Responsive Background/Box */
+        .card-container {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            background-color: rgb(22, 9, 166)
+            /* Ensure large text breaks lines correctly */
+            word-wrap: break-word; 
+        }
+
+        /* The dividing lines for a classic touch */
+        .divider {
+            height: 1px;
+            width: 100px;
+            background-color: #0a0c8f; 
+            margin: 20px auto;
+        }
+
+        /* Optional: Subtle animation for a sophisticated feel */
+        .fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-light-bg">
+
+    <div class="card-container max-w-lg w-full rounded-xl overflow-hidden text-center p-8 sm:p-12 lg:p-16 fade-in border border-accent-copper">
+
+        <p class="text-xl font-serif-elegant text-accent-copper mb-4">आपके आगमन से गौरव की प्राप्ति होगी</p>
+
+        <!-- Names Section -->
+        <h1 class="text-6xl sm:text-7xl font-serif-elegant font-bold text-primary-emerald tracking-wider my-4">
+            आरव
+        </h1>
+        <p class="text-4xl font-serif-elegant text-accent-copper my-2">एवं</p>
+        <h1 class="text-6xl sm:text-7xl font-serif-elegant font-bold text-primary-emerald tracking-wider mb-8">
+            प्रिया
+        </h1>
+
+        <div class="divider"></div>
+
+        <!-- Details Section -->
+        <div class="space-y-6 text-gray-700">
+            <div class="font-sans">
+                <p class="text-xl font-semibold mb-2 text-accent-copper">शुभ तिथि</p>
+                <p class="text-2xl font-serif-elegant font-bold">शनिवार, १२ अक्टूबर २०२६</p>
+                <p class="text-lg">शाम ४:०० बजे</p>
+            </div>
+
+            <div class="font-sans">
+                <p class="text-xl font-semibold mb-2 text-accent-copper">स्थान</p>
+                <p class="text-2xl font-serif-elegant font-bold">द ग्रैंड बॉलरूम एस्टेट</p>
+                <p class="text-lg">१४०० रॉयल गार्डन्स रोड, पाइनहर्स्ट</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- RSVP/Closing Section -->
+        <div class="mt-8 text-gray-700">
+            <p class="text-md font-sans mb-4">भोजन, संगीत और उत्सव इसके पश्चात् होगा।</p>
+            <button onclick="document.getElementById('rsvp-message').classList.toggle('hidden')"
+                    class="bg-primary-emerald text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out hover:bg-opacity-90 shadow-lg hover:shadow-xl text-lg tracking-wider">
+                आर.एस.वी.पी. अभी करें
+            </button>
+        </div>
+
+        <!-- Message Box (Instead of alert()) -->
+        <div id="rsvp-message" class="mt-6 p-4 bg-primary-emerald bg-opacity-10 text-primary-emerald border border-primary-emerald rounded-lg hidden">
+            <p class="font-sans text-sm">कृपया ध्यान दें: यह एक स्थिर नमूना है। वास्तविक अनुप्रयोग में, यह बटन एक आर.एस.वी.पी. फॉर्म से जुड़ेगा!</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
