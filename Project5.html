@@ -1,1 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Exam Registration</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom aesthetics -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', // Darker Blue
+                        'secondary-gray': '#f3f4f6', // Light gray background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Custom styles for better aesthetics -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb; /* A slightly darker gray for the background */
+            min-height: 100vh;
+        }
+        /* Custom modal styles */
+        #messageBox {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        #messageBox.active {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex items-center justify-center">
 
+    <!-- Main Registration Container -->
+    <div class="w-full max-w-2xl bg-white p-6 sm:p-10 rounded-xl shadow-2xl space-y-8">
+
+        <header class="text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800">Exam Registration Portal</h1>
+            <p class="mt-2 text-primary-blue text-lg font-medium">Academic Year 2025-2026</p>
+            <p class="text-sm text-gray-500 mt-1">Please ensure all required fields are accurately filled.</p>
+        </header>
+
+        <form id="examForm" class="space-y-6">
+
+            <!-- Student Details Section -->
+            <div class="bg-secondary-gray p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700 border-b pb-2 border-gray-300">Personal Information</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="e.g., Jane Doe"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150">
+                    </div>
+
+                    <!-- Student ID / Roll Number -->
+                    <div>
+                        <label for="rollNumber" class="block text-sm font-medium text-gray-700 mb-1">Student ID / Roll Number</label>
+                        <input type="text" id="rollNumber" name="rollNumber" required placeholder="e.g., 2025-CS-123"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150">
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div>
+                        <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150 appearance-none">
+                    </div>
+                    
+                    <!-- Program/Course Select -->
+                    <div>
+                        <label for="program" class="block text-sm font-medium text-gray-700 mb-1">Program of Study</label>
+                        <select id="program" name="program" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150 bg-white">
+                            <option value="" disabled selected>Select Program</option>
+                            <option value="cs">B.S. Computer Science</option>
+                            <option value="ee">B.S. Electrical Engineering</option>
+                            <option value="mba">MBA Business Administration</option>
+                            <option value="arts">B.A. Liberal Arts</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Selection Section -->
+            <div class="bg-secondary-gray p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700 border-b pb-2 border-gray-300">Select Subjects (Maximum 5)</h2>
+                <div id="subjectCheckboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    
+                    <!-- Subject Checkboxes -->
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="calculus" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">Calculus I</span>
+                    </label>
+
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="physics" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">Engineering Physics</span>
+                    </label>
+
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="data_structures" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">Data Structures</span>
+                    </label>
+
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="economics" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">Micro Economics</span>
+                    </label>
+
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="literature" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">World Literature</span>
+                    </label>
+                    
+                    <label class="flex items-center space-x-2 p-2 rounded-lg cursor-pointer hover:bg-white transition duration-150">
+                        <input type="checkbox" name="subjects" value="ethics" class="form-checkbox h-5 w-5 text-primary-blue rounded">
+                        <span class="text-gray-700 text-sm">Professional Ethics</span>
+                    </label>
+
+                </div>
+                <p id="subjectError" class="text-red-600 text-sm mt-2 hidden">Please select between 1 and 5 subjects.</p>
+            </div>
+
+            <!-- Submission Button -->
+            <div class="pt-4">
+                <button type="submit"
+                        class="w-full bg-primary-blue text-white py-3 px-4 rounded-lg font-bold text-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-300 shadow-md transform hover:scale-[1.01] active:scale-[0.99]">
+                    Submit Registration
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Custom Success Message Modal (Replaces alert()) -->
+    <div id="messageBox" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-sm text-center transform scale-100 transition-transform duration-300">
+            <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Registration Successful!</h3>
+            <p class="text-gray-600 mb-4">Your exam registration details have been submitted. You will receive a confirmation email shortly.</p>
+            <p id="submissionSummary" class="text-xs text-gray-500 bg-gray-100 p-2 rounded-lg"></p>
+            <button id="closeMessage" class="mt-4 bg-green-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-600 transition duration-150">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('examForm');
+            const messageBox = document.getElementById('messageBox');
+            const closeMessageButton = document.getElementById('closeMessage');
+            const subjectCheckboxes = document.querySelectorAll('input[name="subjects"]');
+            const subjectError = document.getElementById('subjectError');
+            const submissionSummary = document.getElementById('submissionSummary');
+
+            // --- Subject Selection Validation (Max 5) ---
+            subjectCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const checkedCount = Array.from(subjectCheckboxes).filter(cb => cb.checked).length;
+                    
+                    if (checkedCount > 5) {
+                        checkbox.checked = false; // Prevent selection if max reached
+                        subjectError.textContent = "You can only select a maximum of 5 subjects.";
+                        subjectError.classList.remove('hidden');
+                    } else if (checkedCount < 1) {
+                         // Don't show error until submission attempt
+                         subjectError.classList.add('hidden');
+                    } else {
+                        subjectError.classList.add('hidden');
+                    }
+                });
+            });
+
+
+            // --- Form Submission Handler ---
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Stop the default form submission
+
+                const checkedSubjects = Array.from(subjectCheckboxes).filter(cb => cb.checked);
+
+                // Validation Check: Must select at least one subject
+                if (checkedSubjects.length < 1 || checkedSubjects.length > 5) {
+                    subjectError.textContent = "Please select between 1 and 5 subjects for the exam.";
+                    subjectError.classList.remove('hidden');
+                    return;
+                }
+                
+                subjectError.classList.add('hidden'); // Hide error if validation passes
+
+                // Gather form data (for display)
+                const formData = {
+                    fullName: document.getElementById('fullName').value,
+                    rollNumber: document.getElementById('rollNumber').value,
+                    program: document.getElementById('program').value,
+                    subjects: checkedSubjects.map(cb => cb.value).join(', ')
+                };
+
+                // In a real application, you would send this data to a server here.
+                console.log('Form Submitted:', formData);
+                
+                // Update summary text in the modal
+                submissionSummary.innerHTML = `Name: ${formData.fullName}<br>ID: ${formData.rollNumber}<br>Subjects: ${checkedSubjects.length}`;
+
+                // Show the custom success message modal
+                messageBox.classList.add('active');
+
+                // Optional: Clear the form after successful submission
+                // form.reset();
+            });
+
+            // --- Modal Close Handler ---
+            closeMessageButton.addEventListener('click', () => {
+                messageBox.classList.remove('active');
+            });
+            
+            // Allow closing modal by clicking outside
+            messageBox.addEventListener('click', (e) => {
+                if (e.target === messageBox) {
+                    messageBox.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
