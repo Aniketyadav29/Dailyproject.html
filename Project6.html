@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniket Yadav - Software Developer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flip-blue': '#2874F0', // Primary accent color
+                        'flip-grey': '#F1F3F6',
+                    },
+                },
+            }
+        }
+    </script>
+    <!-- Load Lucide Icons for aesthetic icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Load Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F8; /* Very light grey background */
+        }
+        /* Simple smooth scroll for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
 
+    <!-- 1. Simple Navigation Bar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- Logo/Name -->
+            <a href="#home" class="text-xl font-bold text-gray-800">
+                Aniket <span class="text-flip-blue">Yadav</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#about" class="text-gray-600 hover:text-flip-blue transition-colors">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-flip-blue transition-colors">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-flip-blue transition-colors">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-flip-blue transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Placeholder -->
+            <button class="md:hidden text-gray-600 hover:text-flip-blue p-2 rounded-md transition-colors" aria-label="Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Main Content Container (Centered and Narrower) -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-10">
+
+        <!-- Home / Hero Section -->
+        <section id="home" class="py-16 text-center">
+            <div class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-flip-blue overflow-hidden shadow-lg flex items-center justify-center bg-gray-200">
+                <i data-lucide="user" class="w-16 h-16 text-gray-600"></i>
+                <!-- Placeholder for Profile Picture -->
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">Hello, I'm Aniket Yadav.</h1>
+            <p class="text-xl text-gray-600 mb-8">A Software Developer focused on building clean, scalable web applications.</p>
+            <a href="#contact" class="bg-flip-blue text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-600 transition-all duration-300 transform hover:scale-105 inline-flex items-center space-x-2">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                <span>Get In Touch</span>
+            </a>
+        </section>
+
+        <!-- Separator -->
+        <hr class="my-10 border-gray-200" id="about">
+
+        <!-- About Section -->
+        <section class="py-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-flip-blue/50 pb-2 inline-block">About Me</h2>
+            <div class="text-lg text-gray-700 leading-relaxed space-y-4">
+                <p>I specialize in full-stack web development, transforming complex ideas into user-friendly digital products. My core focus is on **performance, maintainability, and user experience**.</p>
+                <p>With 5 years of experience, I've worked across various industries, including e-commerce and financial technology. I believe the best solutions are simple, elegant, and built with modern, efficient technologies. Currently, I'm exploring serverless architectures and advanced state management techniques.</p>
+            </div>
+        </section>
+
+        <!-- Separator -->
+        <hr class="my-10 border-gray-200" id="skills">
+
+        <!-- Skills Section (Replaced E-commerce ribbon) -->
+        <section class="py-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 border-b-4 border-flip-blue/50 pb-2 inline-block">Key Skills</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Skill Card -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center">
+                    <i data-lucide="code" class="w-8 h-8 text-flip-blue mb-2"></i>
+                    <p class="font-semibold text-gray-800">JavaScript / TypeScript</p>
+                    <span class="text-sm text-gray-500 mt-1">Primary Languages</span>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center">
+                    <i data-lucide="react" class="w-8 h-8 text-flip-blue mb-2"></i>
+                    <p class="font-semibold text-gray-800">React / Next.js</p>
+                    <span class="text-sm text-gray-500 mt-1">Frontend Frameworks</span>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center">
+                    <i data-lucide="server" class="w-8 h-8 text-flip-blue mb-2"></i>
+                    <p class="font-semibold text-gray-800">Node.js / Express</p>
+                    <span class="text-sm text-gray-500 mt-1">Backend</span>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center">
+                    <i data-lucide="database" class="w-8 h-8 text-flip-blue mb-2"></i>
+                    <p class="font-semibold text-gray-800">PostgreSQL / MongoDB</p>
+                    <span class="text-sm text-gray-500 mt-1">Databases</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separator -->
+        <hr class="my-10 border-gray-200" id="projects">
+
+        <!-- Projects Section (Replaced Product Grid) -->
+        <section class="py-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 border-b-4 border-flip-blue/50 pb-2 inline-block">Recent Projects</h2>
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-flip-blue mb-2">Real-Time Chat Application</h3>
+                    <p class="text-gray-600 mb-4">A high-performance chat platform built using React, Node.js, and WebSockets. Features include end-to-end encryption and custom user statuses.</p>
+                    <div class="flex flex-wrap items-center space-x-3 text-sm">
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#React</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#WebSockets</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#NodeJS</span>
+                        <a href="#" class="text-flip-blue font-semibold hover:underline">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-flip-blue mb-2">Serverless Data Pipeline</h3>
+                    <p class="text-gray-600 mb-4">Developed a cost-effective, serverless pipeline on AWS Lambda to process financial data daily, reducing operational costs by 40%.</p>
+                    <div class="flex flex-wrap items-center space-x-3 text-sm">
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#AWSLambda</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#Python</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">#Terraform</span>
+                        <a href="#" class="text-flip-blue font-semibold hover:underline">View Case Study &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separator -->
+        <hr class="my-10 border-gray-200" id="contact">
+
+        <!-- Contact Section -->
+        <section class="py-12 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Let's Connect</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">I'm always open to discussing new projects, interesting ideas, or just grabbing a virtual coffee. Feel free to reach out!</p>
+
+            <div class="flex justify-center space-x-6">
+                <a href="mailto:aniket.y@example.com" class="text-flip-blue hover:text-blue-700 transition-colors flex items-center space-x-2">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                    <span class="text-lg font-medium">Email Me</span>
+                </a>
+                <a href="#" target="_blank" class="text-gray-700 hover:text-flip-blue transition-colors flex items-center space-x-2">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    <span class="text-lg font-medium">LinkedIn</span>
+                </a>
+                <a href="#" target="_blank" class="text-gray-700 hover:text-flip-blue transition-colors flex items-center space-x-2">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                    <span class="text-lg font-medium">GitHub</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. Footer -->
+    <footer class="bg-gray-900 text-white mt-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-sm text-gray-400">
+                &copy; 2025 Aniket Yadav. Built with Tailwind CSS and lots of coffee.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 4. JavaScript for Icons -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
