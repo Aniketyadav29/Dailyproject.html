@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon (AMZN) Simple Navigation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        amazonBlue: '#232F3E',
+                        amazonOrange: '#FF9900',
+                        awsBlue: '#2C3E50',
+                        success: '#10B981',
+                        danger: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Optional: Makes the body background smooth and removes default margin */
+        body { margin: 0; }
+        .simple-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
 
+    <!-- Navigation Bar (Navbar) -->
+    <nav class="bg-amazonBlue p-4 shadow-2xl sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo and Main Title -->
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl font-extrabold text-amazonOrange tracking-tighter">AMZN</span>
+                <span class="text-xl font-semibold text-white hidden sm:block">Portfolio Analyzer</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden sm:flex space-x-6 text-white font-medium">
+                <a href="#" class="hover:text-amazonOrange transition duration-150 p-2 rounded-md">Dashboard</a>
+                <a href="#" class="hover:text-amazonOrange transition duration-150 p-2 rounded-md">Analysis</a>
+                <a href="#" class="hover:text-amazonOrange transition duration-150 p-2 rounded-md">Reports</a>
+                <a href="#" class="bg-amazonOrange text-amazonBlue font-bold px-3 py-2 rounded-lg hover:bg-yellow-500 transition duration-150">Data Refresh</a>
+            </div>
+            
+            <!-- Mobile Menu Button (Placeholder for responsiveness) -->
+            <button class="sm:hidden text-white hover:text-amazonOrange focus:outline-none p-2 rounded-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Empty Content Area -->
+    <div class="p-12 text-center text-gray-400">
+        <p class="text-xl">Content Area</p>
+        <p>The main portfolio summary has been removed. Only the navigation bar remains.</p>
+    </div>
+
+</body>
+</html>
