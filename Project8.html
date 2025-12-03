@@ -6,30 +6,29 @@
     <title>Advanced Attendance Tracker (Dark Mode)</title>
     
     <style>
-        /* General Styling */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #000000; /* <--- CHANGED TO BLACK */
+            background-color: #000000;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
             padding: 20px;
-            color: #ffffff; /* Changing default text color for contrast against black background */
+            color: #ffffff;
         }
 
         .form-container {
-            background-color: #ffffff; /* Form container remains white for contrast */
+            background-color: #ffffff;
             padding: 40px;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1); /* Adjusted shadow for dark background */
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
             width: 100%;
-            max-width: 900px; /* Max width for the column layout */
+            max-width: 900px;
         }
 
         h1 {
-            color: #007bff; /* Primary blue color */
+            color: #007bff;
             text-align: center;
             margin-bottom: 5px;
         }
@@ -40,12 +39,10 @@
             margin-bottom: 30px;
         }
 
-        /* Column/Grid Styling */
         .form-grid {
             display: grid;
-            /* Sets up two equally sized columns */
             grid-template-columns: 1fr 1fr; 
-            gap: 30px; /* Space between the columns */
+            gap: 30px;
             margin-bottom: 20px;
         }
 
@@ -55,12 +52,11 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
-        /* Colourful Column Headers and Backgrounds (Remain the same for visibility) */
         .personal-info {
-            background-color: #e0f7fa; /* Light teal background for Personal Info */
+            background-color: #e0f7fa;
         }
         .session-info {
-            background-color: #ffe0e6; /* Light pink background for Session Info */
+            background-color: #ffe0e6;
         }
 
         .column-header {
@@ -72,19 +68,18 @@
             font-weight: 600;
         }
         .personal-info .column-header {
-            color: #00bcd4; /* Teal color for Personal Info header */
+            color: #00bcd4;
             border-color: #00bcd4;
         }
         .session-info .column-header {
-            color: #e91e63; /* Pink color for Session Info header */
+            color: #e91e63;
             border-color: #e91e63;
         }
 
-        /* Input/Label Styling (Labels must be visible against column background) */
         label {
             display: block;
             font-weight: 500;
-            color: #343a40; /* Dark text for contrast against light column backgrounds */
+            color: #343a40;
             margin-top: 15px;
             margin-bottom: 5px;
         }
@@ -101,7 +96,7 @@
             box-sizing: border-box; 
             font-size: 1em;
             transition: border-color 0.3s;
-            color: #343a40; /* Ensure input text is dark for readability */
+            color: #343a40;
         }
 
         input:focus, select:focus {
@@ -110,12 +105,11 @@
             box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
         }
 
-        /* Submit Button Styling */
         .submit-button {
             display: block;
             width: 100%;
             padding: 15px;
-            background-color: #4428a7; /* Green color */
+            background-color: #28a745;
             color: white;
             border: none;
             border-radius: 6px;
@@ -130,7 +124,6 @@
             background-color: #218838;
         }
 
-        /* Response Message Styling */
         .message-box {
             padding: 15px;
             border-radius: 5px;
@@ -147,7 +140,6 @@
             color: #721c24;
         }
 
-        /* Responsive Design for smaller screens */
         @media (max-width: 768px) {
             .form-grid {
                 grid-template-columns: 1fr; 
@@ -157,7 +149,7 @@
             }
         }
     </style>
-    </head>
+</head>
 <body>
 
     <div class="form-container">
@@ -206,38 +198,31 @@
 
     <script>
         document.getElementById('attendanceForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop the standard form submission
+            e.preventDefault();
             
             const form = e.target;
             const messageBox = document.getElementById('responseMessage');
             const submitButton = form.querySelector('.submit-button');
 
-            // 1. Prepare Data
             const formData = new FormData(form);
             const data = {};
             formData.forEach((value, key) => data[key] = value);
 
-            // 2. Display Loading State
             submitButton.textContent = 'Submitting...';
             submitButton.disabled = true;
             messageBox.style.display = 'none';
 
-            // 3. --- IMPORTANT --- 
-            // Replace THIS_IS_YOUR_WEB_APP_URL with the actual URL 
-            // you get after deploying your Google Apps Script.
             const scriptURL = 'THIS_IS_YOUR_WEB_APP_URL'; 
 
-            // 4. Send Data to Google Apps Script Web App
             fetch(scriptURL, {
                 method: 'POST',
-                // Apps Script requires the data to be URL-encoded 
                 body: new URLSearchParams(data) 
             })
             .then(response => {
                 if (response.ok) {
                     messageBox.textContent = '✅ Attendance recorded successfully! Thank you.';
                     messageBox.className = 'message-box success';
-                    form.reset(); // Clear the form on success
+                    form.reset();
                 } else {
                     throw new Error('Server error: Could not record attendance.');
                 }
@@ -248,12 +233,12 @@
                 messageBox.className = 'message-box error';
             })
             .finally(() => {
-                // 5. Reset Button and Show Message
                 submitButton.textContent = 'SUBMIT ATTENDANCE';
                 submitButton.disabled = false;
                 messageBox.style.display = 'block';
             });
         });
     </script>
-    </body>
+
+</body>
 </html>
