@@ -1,0 +1,262 @@
+<!-- This is a attendence form of a student  -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Attendance Tracker</title>
+    
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* Light background for the page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px; /* Max width for the column layout */
+        }
+
+        h1 {
+            color: #007bff; /* Primary blue color */
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        p {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        /* Column/Grid Styling */
+        .form-grid {
+            display: grid;
+            /* Sets up two equally sized columns */
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; /* Space between the columns */
+            margin-bottom: 20px;
+        }
+
+        .form-column {
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Colourful Column Headers and Backgrounds */
+        .personal-info {
+            background-color: #e0f7fa; /* Light teal background for Personal Info */
+        }
+        .session-info {
+            background-color: #ffe0e6; /* Light pink background for Session Info */
+        }
+
+        .column-header {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        .personal-info .column-header {
+            color: #00bcd4; /* Teal color for Personal Info header */
+            border-color: #00bcd4;
+        }
+        .session-info .column-header {
+            color: #e91e63; /* Pink color for Session Info header */
+            border-color: #e91e63;
+        }
+
+        /* Input/Label Styling */
+        label {
+            display: block;
+            font-weight: 500;
+            color: #343a40;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="date"], 
+        input[type="time"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box; /* Includes padding in the element's total width */
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        /* Submit Button Styling */
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745; /* Green color */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+        }
+
+        /* Response Message Styling */
+        .message-box {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .message-box.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .message-box.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 768px) {
+            .form-grid {
+                /* On screens smaller than 768px, stack the columns */
+                grid-template-columns: 1fr; 
+            }
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <div class="form-container">
+        <h1>Attendance Check-in 📅</h1>
+        <p>Please fill out all required fields to mark your attendance for today's session.</p>
+
+        <form id="attendanceForm">
+            <div class="form-grid">
+
+                <div class="form-column personal-info">
+                    <h3 class="column-header">👤 Personal Details</h3>
+                    
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" name="Name" required>
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="Email" required>
+                </div>
+
+                <div class="form-column session-info">
+                    <h3 class="column-header">⏱️ Session Details</h3>
+                    
+                    <label for="sessionDate">Date:</label>
+                    <input type="date" id="sessionDate" name="Date" required>
+
+                    <label for="sessionTime">Arrival Time:</label>
+                    <input type="time" id="sessionTime" name="Time" required>
+                    
+                    <label for="status">Attendance Status:</label>
+                    <select id="status" name="Status" required>
+                        <option value="">-- Select Status --</option>
+                        <option value="Present">Present</option>
+                        <option value="Late">Late</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                SUBMIT ATTENDANCE
+            </button>
+        </form>
+
+        <div id="responseMessage" class="message-box" style="display:none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop the standard form submission
+            
+            const form = e.target;
+            const messageBox = document.getElementById('responseMessage');
+            const submitButton = form.querySelector('.submit-button');
+
+            // 1. Prepare Data
+            const formData = new FormData(form);
+            const data = {};
+            // Convert FormData to a regular object
+            formData.forEach((value, key) => data[key] = value);
+
+            // 2. Display Loading State
+            submitButton.textContent = 'Submitting...';
+            submitButton.disabled = true;
+            messageBox.style.display = 'none';
+
+            // 3. --- IMPORTANT --- 
+            // Replace THIS_IS_YOUR_WEB_APP_URL with the actual URL 
+            // you get after deploying your Google Apps Script.
+            const scriptURL = 'THIS_IS_YOUR_WEB_APP_URL'; 
+
+            // 4. Send Data to Google Apps Script Web App
+            fetch(scriptURL, {
+                method: 'POST',
+                // Apps Script requires the data to be URL-encoded 
+                body: new URLSearchParams(data) 
+            })
+            .then(response => {
+                if (response.ok) {
+                    messageBox.textContent = '✅ Attendance recorded successfully! Thank you.';
+                    messageBox.className = 'message-box success';
+                    form.reset(); // Clear the form on success
+                } else {
+                    throw new Error('Server error: Could not record attendance.');
+                }
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                messageBox.textContent = '❌ An error occurred: Please try again.';
+                messageBox.className = 'message-box error';
+            })
+            .finally(() => {
+                // 5. Reset Button and Show Message
+                submitButton.textContent = 'SUBMIT ATTENDANCE';
+                submitButton.disabled = false;
+                messageBox.style.display = 'block';
+            });
+        });
+    </script>
+    </body>
+</html>
