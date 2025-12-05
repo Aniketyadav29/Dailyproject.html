@@ -1,3 +1,10 @@
+<!-- Simple Guess the Number Game
+The game will:
+               Generate a random number between 1 and 100.
+               Allow the user to input a guess.
+               Provide feedback if the guess is too high, too low, or correct.
+               Track the number of guesses. -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,14 +79,14 @@
         #message {
             font-weight: bold;
             margin: 15px 0;
-            min-height: 20px; /* Keep space for message */
+            min-height: 20px;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Guess The Number!</h1>
-        <p>I'm thinking of a number between 1 and 100.</p>
+        <p>I'm thinking of a number between 1 and 10.</p>
         
         <div class="game-area">
             <label for="guessInput">Enter your guess:</label>
@@ -89,7 +96,7 @@
             </div>
         </div>
 
-        <p id="message">Guess a number between 1 and 100.</p>
+        <p id="message">Guess a number between 1 and 10.</p>
         <p>Guesses remaining: <span id="guessesRemaining">10</span></p>
         <button id="newGameButton" style="display:none;" onclick="newGame()">Start New Game</button>
     </div>
@@ -99,21 +106,17 @@
         let guessesLeft;
         const maxGuesses = 10;
 
-        // Get elements from the DOM
         const guessInput = document.getElementById('guessInput');
         const message = document.getElementById('message');
         const guessesRemainingSpan = document.getElementById('guessesRemaining');
         const newGameButton = document.getElementById('newGameButton');
         const submitButton = document.getElementById('submitButton');
 
-        // Function to start a new game
         function newGame() {
-            // Generate a random number between 1 and 100
-            secretNumber = Math.floor(Math.random() * 100) + 1;
+            secretNumber = Math.floor(Math.random() * 10) + 1;
             guessesLeft = maxGuesses;
 
-            // Reset game state and UI
-            message.textContent = 'Guess a number between 1 and 100.';
+            message.textContent = 'Guess a number between 1 and 10.';
             message.style.color = '#333';
             guessesRemainingSpan.textContent = guessesLeft;
             guessInput.value = '';
@@ -121,17 +124,14 @@
             submitButton.disabled = false;
             newGameButton.style.display = 'none';
 
-            // Optional: Focus the input for quick start
             guessInput.focus(); 
         }
 
-        // Function to check the user's guess
         function checkGuess() {
             const guess = parseInt(guessInput.value);
 
-            // Input validation
-            if (isNaN(guess) || guess < 1 || guess > 100) {
-                message.textContent = 'Please enter a valid number between 1 and 100.';
+            if (isNaN(guess) || guess < 1 || guess > 10) {
+                message.textContent = 'Please enter a valid number between 1 and 10.';
                 message.style.color = 'orange';
                 return;
             }
@@ -140,39 +140,33 @@
             guessesRemainingSpan.textContent = guessesLeft;
 
             if (guess === secretNumber) {
-                // Correct guess
                 message.textContent = `🎉 Congratulations! You guessed the number ${secretNumber} in ${maxGuesses - guessesLeft} attempts!`;
                 message.style.color = 'green';
                 endGame();
             } else if (guessesLeft === 0) {
-                // Ran out of guesses
                 message.textContent = `❌ Game Over! The number was ${secretNumber}.`;
                 message.style.color = 'red';
                 endGame();
             } else if (guess < secretNumber) {
-                // Too low
                 message.textContent = 'Too Low! Try again.';
                 message.style.color = 'blue';
             } else {
-                // Too high
                 message.textContent = 'Too High! Try again.';
                 message.style.color = 'blue';
             }
 
-            guessInput.value = ''; // Clear the input after a guess
+            guessInput.value = '';
             if (guessesLeft > 0) {
-                guessInput.focus(); // Keep focus on the input field
+                guessInput.focus();
             }
         }
 
-        // Function to handle the end of the game
         function endGame() {
             guessInput.disabled = true;
             submitButton.disabled = true;
             newGameButton.style.display = 'block';
         }
 
-        // Initialize the game when the page loads
         newGame();
     </script>
 </body>
