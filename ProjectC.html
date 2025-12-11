@@ -1,1 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sliding Tile Puzzle - Single File</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
 
+        .container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            width: 310px;
+            height: 310px;
+            margin: 20px auto;
+            border: 3px solid #333;
+            background-color: #ccc;
+        }
+
+        .tile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .empty {
+            background-color: transparent !important;
+            cursor: default;
+            border: none;
+            pointer-events: none;
+        }
+
+        .tile:hover {
+            background-color: #45a049;
+            transform: scale(1.03);
+        }
+
+        #shuffle-button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #shuffle-button:hover {
+            background-color: #0056b3;
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #d9534f;
+            min-height: 30px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .win {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sliding Tile Puzzle</h1>
+        <div id="puzzle-grid" class="puzzle-grid">
+        </div>
+        <div id="message" class="message"></div>
+        <button id="shuffle-button">Shuffle</button>
+    </div>
+
+    <script>
+        const PUZZLE_SIZE = 3;
+        const TOTAL_TILES = PUZZLE_SIZE * PUZZLE_SIZE;
+        let tiles = [];
+
+        const grid = document.getElementById('puzzle-grid');
+        const messageElement = document.getElementById('message');
+        const shuffleButton = document.getElementById('shuffle-button');
+
+        function initializeTiles() {
+            tiles = Array.from({ length: TOTAL_TILES }, (_, i) => (i + 1) % TOTAL_TILES);
+        }
+
+        function render() {
+            grid.innerHTML = '';
+            tiles.forEach((value, index) => {
+                const tileDiv = document.createElement('div');
+                tileDiv.classList.add('tile');
+                tileDiv.dataset.index = index;
+
+                if (value === 0) {
+                    tileDiv.classList.add('empty');
+                    tileDiv.textContent = '';
+                } else {
+                    tileDiv.textContent = value;
+                    tileDiv.addEventListener('click', () => moveTile(index));
+                }
+
+                grid.appendChild(tileDiv);
+            });
+            messageElement.textContent = '';
+            messageElement.classList.remove('win');
+        }
+
+        function canMove(tileIndex) {
+            const emptyIndex = tiles.indexOf(0);
+            const tileRow = Math.floor(tileIndex / PUZZLE_SIZE);
+            const tileCol = tileIndex % PUZZLE_SIZE;
+            const emptyRow = Math.floor(emptyIndex / PUZZLE_SIZE);
+            const emptyCol = emptyIndex % PUZZLE_SIZE;
+
+            const isAdjacent = (Math.abs(tileRow - emptyRow) + Math.abs(tileCol - emptyCol)) === 1;
+
+            return isAdjacent;
+        }
+
+        function moveTile(tileIndex) {
+            if (canMove(tileIndex)) {
+                const emptyIndex = tiles.indexOf(0);
+
+                [tiles[tileIndex], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[tileIndex]];
+
+                render();
+                checkForWin();
+            }
+        }
+
+        function checkForWin() {
+            const solvedState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            const isSolved = tiles.every((value, index) => value === solvedState[index]);
+
+            if (isSolved) {
+                messageElement.textContent = 'Congratulations! You Solved It!';
+                messageElement.classList.add('win');
+            }
+        }
+
+        function shuffle() {
+            initializeTiles();
+            messageElement.textContent = 'Shuffling...';
+            
+            for (let i = 0; i < 500; i++) {
+                const emptyIndex = tiles.indexOf(0);
+                
+                const movableIndices = [];
+                
+                const moves = [
+                    emptyIndex - PUZZLE_SIZE,
+                    emptyIndex + PUZZLE_SIZE,
+                    emptyIndex - 1,
+                    emptyIndex + 1
+                ];
+
+                moves.forEach(index => {
+                    if (index >= 0 && index < TOTAL_TILES) {
+                        if ((moves.indexOf(index) === 2 && (index + 1) % PUZZLE_SIZE === 0)) return;
+                        if ((moves.indexOf(index) === 3 && index % PUZZLE_SIZE === 0)) return;
+                        
+                        movableIndices.push(index);
+                    }
+                });
+                
+                if (movableIndices.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * movableIndices.length);
+                    const tileToMoveIndex = movableIndices[randomIndex];
+                    
+                    [tiles[tileToMoveIndex], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[tileToMoveIndex]];
+                }
+            }
+
+            render();
+        }
+
+        shuffleButton.addEventListener('click', shuffle);
+
+        shuffle();
+    </script>
+</body>
+</html>
