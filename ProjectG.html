@@ -1,1 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e9ecef;
+            margin: 0;
+            color: #333;
+        }
 
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .choices {
+            margin: 20px 0;
+        }
+
+        .choice-button {
+            background: none;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .choice-button:hover {
+            background-color: #3498db;
+            transform: scale(1.1);
+        }
+
+        #result, #score {
+            margin-top: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        #history {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Rock, Paper, Scissors!</h1>
+
+        <div class="choices">
+            <button class="choice-button" data-choice="rock">✊</button>
+            <button class="choice-button" data-choice="paper">✋</button>
+            <button class="choice-button" data-choice="scissors">✌️</button>
+        </div>
+
+        <p id="result">Pick your move to start the game!</p>
+        
+        <p id="history">History: Awaiting your first move...</p>
+
+        <div id="score">
+            Player Score: 0 | Computer Score: 0
+        </div>
+    </div>
+
+    <script>
+        // --- Game Variables ---
+        let playerScore = 0;
+        let computerScore = 0;
+        const choices = ['rock', 'paper', 'scissors'];
+
+        // --- DOM Elements ---
+        const resultDisplay = document.getElementById('result');
+        const historyDisplay = document.getElementById('history');
+        const scoreDisplay = document.getElementById('score');
+        const choiceButtons = document.querySelectorAll('.choice-button');
+
+        // --- Core Game Functions ---
+
+        function getComputerChoice() {
+            const randomIndex = Math.floor(Math.random() * 3);
+            return choices[randomIndex];
+        }
+
+        function determineWinner(playerChoice, computerChoice) {
+            if (playerChoice === computerChoice) {
+                return 'tie';
+            }
+            if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                return 'player';
+            }
+            return 'computer';
+        }
+
+        function updateScore(winner) {
+            if (winner === 'player') {
+                playerScore++;
+            } else if (winner === 'computer') {
+                computerScore++;
+            }
+            scoreDisplay.textContent = `Player Score: ${playerScore} | Computer Score: ${computerScore}`;
+        }
+
+        function updateHistory(playerChoice, computerChoice, outcome) {
+            let message = '';
+            const playerEmoji = getEmoji(playerChoice);
+            const computerEmoji = getEmoji(computerChoice);
+            
+            if (outcome === 'player') {
+                message = '🎉 Player wins!';
+                resultDisplay.style.color = 'green';
+            } else if (outcome === 'computer') {
+                message = '💻 Computer wins!';
+                resultDisplay.style.color = 'red';
+            } else {
+                message = '🤝 It\'s a tie!';
+                resultDisplay.style.color = 'blue';
+            }
+            
+            resultDisplay.textContent = `${message} (You chose ${playerEmoji}, Computer chose ${computerEmoji})`;
+
+            // Update detailed history
+            const historyText = historyDisplay.textContent.includes("Awaiting") ? "" : historyDisplay.textContent;
+            historyDisplay.textContent = `History: ${historyText}\nRound: ${playerEmoji} vs ${computerEmoji} - ${message}`;
+        }
+
+        function getEmoji(choice) {
+            switch (choice) {
+                case 'rock': return '✊';
+                case 'paper': return '✋';
+                case 'scissors': return '✌️';
+                default: return '';
+            }
+        }
+
+        function playGame(playerChoice) {
+            const computerChoice = getComputerChoice();
+            const winner = determineWinner(playerChoice, computerChoice);
+            
+            updateScore(winner);
+            updateHistory(playerChoice, computerChoice, winner);
+        }
+
+        // --- Event Listeners ---
+        choiceButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const playerChoice = this.getAttribute('data-choice');
+                playGame(playerChoice);
+            });
+        });
+    </script>
+</body>
+</html>
