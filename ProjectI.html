@@ -1,1 +1,141 @@
+<!-- This is simple Ludo Game  -->
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Functional 4-Player Ludo</title>
+    <style>
+        :root {
+            --red: #ff3838; --green: #2ecc71; --yellow: #f1c40f; --blue: #3498db;
+            --white: #ffffff; --bg: #2c3e50;
+        }
+        body { background: var(--bg); display: flex; flex-direction: column; align-items: center; font-family: sans-serif; color: white; margin: 20px; }
+        .board {
+            display: grid; grid-template-columns: repeat(15, 35px); grid-template-rows: repeat(15, 35px);
+            gap: 1px; background: #444; border: 5px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .cell { background: white; display: flex; align-items: center; justify-content: center; position: relative; }
+        .base { grid-column: span 6; grid-row: span 6; display: flex; align-items: center; justify-content: center; }
+        .red { background: var(--red); } .green { background: var(--green); }
+        .yellow { background: var(--yellow); } .blue { background: var(--blue); }
+        .center { grid-area: 7 / 7 / 10 / 10; background: #eee; position: relative; }
+        .center::after {
+            content: ""; position: absolute; width: 100%; height: 100%;
+            background: conic-gradient(var(--red) 45deg, var(--green) 45deg 135deg, var(--yellow) 135deg 225deg, var(--blue) 225deg 315deg, var(--red) 315deg);
+        }
+        .token {
+            width: 25px; height: 25px; border-radius: 50%; border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4); z-index: 10; position: absolute;
+        }
+        .ui { margin-top: 20px; background: white; padding: 15px; border-radius: 10px; color: #333; text-align: center; width: 250px; }
+        button { padding: 10px 20px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; color: white; width: 100%; }
+        #dice { font-size: 30px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="board" id="ludoBoard">
+        <div class="base red" id="base-red"></div>
+        <div class="base green" id="base-green"></div>
+        <div class="base blue" id="base-blue"></div>
+        <div class="base yellow" id="base-yellow"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="ui">
+        <div id="status"><b>RED'S TURN</b></div>
+        <div id="dice">⚀</div>
+        <button id="rollBtn" onclick="handleRoll()" style="background: var(--red)">ROLL DICE</button>
+    </div>
+
+<script>
+    const players = ['red', 'green', 'yellow', 'blue'];
+    let currentTurn = 0;
+    let diceVal = 0;
+    let isMoving = false;
+
+    const gamePath = [
+        "6-0","6-1","6-2","6-3","6-4","6-5","5-6","4-6","3-6","2-6","1-6","0-6","0-7","0-8","1-8","2-8","3-8","4-8","5-8","6-9","6-10","6-11","6-12","6-13","6-14","7-14","8-14","8-13","8-12","8-11","8-10","8-9","9-8","10-8","11-8","12-8","13-8","14-8","14-7","14-6","13-6","12-6","11-6","10-6","9-6","8-5","8-4","8-3","8-2","8-1","8-0","7-0"
+    ];
+
+    const playerConfigs = {
+        red:    { startIdx: 0,  homeIn: 50, color: '#ff3838', pos: -1, path: [] },
+        green:  { startIdx: 13, homeIn: 11, color: '#2ecc71', pos: -1, path: [] },
+        yellow: { startIdx: 26, homeIn: 24, color: '#f1c40f', pos: -1, path: [] },
+        blue:   { startIdx: 39, homeIn: 37, color: '#3498db', pos: -1, path: [] }
+    };
+
+    function initBoard() {
+        const board = document.getElementById('ludoBoard');
+        for(let r=0; r<15; r++) {
+            for(let c=0; c<15; c++) {
+                if((r<6 && c<6) || (r<6 && c>8) || (r>8 && c<6) || (r>8 && c>8) || (r>=6 && r<=8 && c>=6 && c<=8)) continue;
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.id = `c-${r}-${c}`;
+                cell.style.gridArea = `${r+1} / ${c+1}`;
+                if(r==7 && c>0 && c<6) cell.style.background = '#ffcccc';
+                if(c==7 && r>0 && r<6) cell.style.background = '#ccffcc';
+                if(r==7 && c>8 && c<14) cell.style.background = '#ffffcc';
+                if(c==7 && r>8 && r<14) cell.style.background = '#cceeff';
+                board.appendChild(cell);
+            }
+        }
+        players.forEach(p => {
+            const t = document.createElement('div');
+            t.className = `token`;
+            t.id = `token-${p}`;
+            t.style.backgroundColor = playerConfigs[p].color;
+            document.getElementById(`base-${p}`).appendChild(t);
+        });
+    }
+
+    function handleRoll() {
+        if (isMoving) return;
+        diceVal = Math.floor(Math.random() * 6) + 1;
+        document.getElementById('dice').innerText = ['','⚀','⚁','⚂','⚃','⚄','⚅'][diceVal];
+        
+        const p = players[currentTurn];
+        const config = playerConfigs[p];
+
+        if (config.pos === -1) {
+            if (diceVal === 6) {
+                config.pos = 0;
+                moveToken(p, gamePath[config.startIdx]);
+            }
+        } else {
+            config.pos += diceVal;
+            if (config.pos >= gamePath.length) config.pos = gamePath.length - 1;
+            
+            let actualIdx = (config.startIdx + config.pos) % 52;
+            moveToken(p, gamePath[actualIdx]);
+        }
+
+        if (diceVal !== 6) {
+            currentTurn = (currentTurn + 1) % 4;
+        }
+        
+        updateUI();
+    }
+
+    function moveToken(p, coords) {
+        const target = document.getElementById(`c-${coords}`);
+        const token = document.getElementById(`token-${p}`);
+        if(target) target.appendChild(token);
+    }
+
+    function updateUI() {
+        const nextP = players[currentTurn];
+        const status = document.getElementById('status');
+        const btn = document.getElementById('rollBtn');
+        status.innerHTML = `<b>${nextP.toUpperCase()}'S TURN</b>`;
+        status.style.color = playerConfigs[nextP].color;
+        btn.style.backgroundColor = playerConfigs[nextP].color;
+    }
+
+    initBoard();
+</script>
+</body>
+</html>
