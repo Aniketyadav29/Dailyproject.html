@@ -1,101 +1,177 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anshu | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-    background: #f4f4f4;
-    color: #333;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-/* Header */
-header {
-    background: #222;
-    color: white;
-    padding: 25px;
-    text-align: center;
-}
+        body {
+            background: #f4f4f4;
+            color: #333;
+        }
 
-nav {
-    margin-top: 15px;
-}
+        /* Header */
+        header {
+            background: #222;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-}
+        nav {
+            margin-top: 15px;
+        }
 
-/* Sections */
-section {
-    padding: 40px;
-    margin: 20px;
-    background: white;
-    border-radius: 8px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
 
-/* Skills */
-.skill-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
+        /* Sections */
+        section {
+            padding: 40px;
+            margin: 20px;
+            background: white;
+            border-radius: 8px;
+        }
 
-.skill-box span {
-    background: #222;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
-}
+        h2 {
+            margin-bottom: 15px;
+        }
 
-/* Projects */
-.projects-container {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
+        /* Skills */
+        .skill-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-.project-card {
-    background: #eee;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1 1 250px;
-}
+        .skill-box span {
+            background: #222;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
 
-/* Footer */
-footer {
-    background: #222;
-    color: white;
-    text-align: center;
-    padding: 15px;
-}
+        /* Projects */
+        .projects-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
 
-/* 🔥 Responsive Design */
-@media (max-width: 768px) {
-    nav a {
-        display: block;
-        margin: 10px 0;
-    }
+        .project-card {
+            background: #eee;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1 1 250px;
+        }
 
-    section {
-        margin: 10px;
-        padding: 25px;
-    }
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
 
-    .projects-container {
-        flex-direction: column;
-    }
-}
+        /*  Responsive Design */
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
 
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 24px;
-    }
+            section {
+                margin: 10px;
+                padding: 25px;
+            }
 
-    header p {
-        font-size: 14px;
-    }
-}
+            .projects-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            header p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Anshu Yadav</h1>
+    <p>Web Developer | Student</p>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        I am a passionate web developer who enjoys creating responsive
+        and user-friendly websites while learning new technologies.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-box">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>C</span>
+        <span>Python</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="projects-container">
+        <div class="project-card">
+            <h3>College Information Website</h3>
+            <p>Provides complete college details, courses and departments.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>A personal website to showcase skills and projects.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: anshu@example.com</p>
+    <p>Phone: +91 XXXXX XXXXX</p>
+</section>
+
+<footer>
+    <p>© 2025 Anshu Yadav | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
