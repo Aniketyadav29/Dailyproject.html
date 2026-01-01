@@ -80,4 +80,95 @@
 
     <div class="info">
         <div>Time: <span id="time">30</span>s</div>
-        <div>High: <
+        <div>High: <span id="highScore">0</span></div>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <button onclick="startGame()">Start / Restart</button>
+</div>
+
+<script>
+    const letterBox = document.getElementById("letter");
+    const scoreBox = document.getElementById("score");
+    const livesBox = document.getElementById("lives");
+    const timeBox = document.getElementById("time");
+    const messageBox = document.getElementById("message");
+    const highScoreBox = document.getElementById("highScore");
+
+    let score = 0;
+    let lives = 3;
+    let timeLeft = 30;
+    let currentLetter = "";
+    let timer;
+    let gameRunning = false;
+    let highScore = 0;
+
+    function generateLetter() {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        currentLetter = letters[Math.floor(Math.random() * letters.length)];
+        letterBox.textContent = currentLetter;
+    }
+
+    function startGame() {
+        score = 0;
+        lives = 3;
+        timeLeft = 30;
+        gameRunning = true;
+
+        scoreBox.textContent = score;
+        livesBox.textContent = lives;
+        timeBox.textContent = timeLeft;
+        messageBox.textContent = "";
+
+        generateLetter();
+
+        clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft--;
+            timeBox.textContent = timeLeft;
+
+            if (timeLeft === 0 || lives === 0) {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function endGame() {
+        clearInterval(timer);
+        gameRunning = false;
+        messageBox.style.color = "yellow";
+        messageBox.textContent = "Game Over!";
+
+        if (score > highScore) {
+            highScore = score;
+            highScoreBox.textContent = highScore;
+        }
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (!gameRunning) return;
+
+        const pressedKey = event.key.toUpperCase();
+
+        if (pressedKey === currentLetter) {
+            score++;
+            messageBox.style.color = "lime";
+            messageBox.textContent = "Correct!";
+            scoreBox.textContent = score;
+            generateLetter();
+        } else if (pressedKey.match(/[A-Z]/)) {
+            lives--;
+            livesBox.textContent = lives;
+            messageBox.style.color = "red";
+            messageBox.textContent = "Wrong!";
+        }
+
+        if (lives === 0) {
+            endGame();
+        }
+    });
+</script>
+
+</body>
+</html>
