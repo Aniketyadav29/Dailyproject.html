@@ -1,1 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alphabet Game</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .game-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .letter {
+            font-size: 60px;
+            color: #007bff;
+            margin: 20px 0;
+        }
+
+        .score {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-box">
+    <h1>Alphabet Game</h1>
+    <p>Press the correct key</p>
+
+    <div class="letter" id="letter">A</div>
+
+    <div class="score">
+        Score: <span id="score">0</span>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    const letterBox = document.getElementById("letter");
+    const scoreBox = document.getElementById("score");
+    const messageBox = document.getElementById("message");
+
+    let score = 0;
+    let currentLetter = "";
+
+    function generateLetter() {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        currentLetter = letters[Math.floor(Math.random() * letters.length)];
+        letterBox.textContent = currentLetter;
+    }
+
+    document.addEventListener("keydown", function (event) {
+        const pressedKey = event.key.toUpperCase();
+
+        if (pressedKey === currentLetter) {
+            score++;
+            messageBox.style.color = "green";
+            messageBox.textContent = "Correct!";
+            scoreBox.textContent = score;
+            generateLetter();
+        } else {
+            messageBox.style.color = "red";
+            messageBox.textContent = "Wrong! Try again";
+        }
+    });
+
+    generateLetter();
+</script>
+
+</body>
+</html>
