@@ -1,88 +1,316 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virat Kohli Animated Photo</title>
+    <title>Virat Kohli - Animated Video</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background-color: #111;
-            margin: 0;
-            font-family: sans-serif;
-        }
-
-        /* Container for the image */
-        .photo-card {
-            position: relative;
-            width: 300px;
-            height: 400px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
             overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            cursor: pointer;
-            transition: transform 0.3s ease;
         }
 
-        /* The Image */
-        .photo-card img {
+        /* Animated background particles */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Video Card */
+        .video-card {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 0 40px rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Video container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container video {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease, filter 0.5s ease;
+            display: block;
+            transition: filter 0.4s ease;
         }
 
-        /* Animated Overlay */
-        .overlay {
+        .video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.4s ease;
+        }
+
+        .video-card:hover .video-container video {
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .video-card:hover .video-container img {
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        /* Gradient Overlay */
+        .gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Content Overlay */
+        .content-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            overflow: hidden;
-            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), transparent);
+            padding: 40px 30px 30px;
             height: 0;
-            transition: .5s ease;
+            overflow: hidden;
+            transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            z-index: 3;
+        }
+
+        .video-card:hover .content-overlay {
+            height: 45%;
+        }
+
+        /* Text styles */
+        .title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #667eea, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 0.6s ease;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            animation: slideUp 0.6s ease 0.1s backwards;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            line-height: 1.6;
+            animation: slideUp 0.6s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Play button */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 4;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
         }
 
-        .text {
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-            border: 2px solid #ff4b2b;
-            padding: 10px 20px;
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid rgba(255, 255, 255, 0.8);
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 6px;
+            transition: all 0.3s ease;
         }
 
-        /* Hover Effects */
-        .photo-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 75, 43, 0.6);
+        .video-card:hover .play-button {
+            background: rgba(255, 107, 157, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translate(-50%, -50%) scale(1.1);
         }
 
-        .photo-card:hover img {
-            transform: scale(1.1);
-            filter: brightness(70%);
+        /* Glow effect */
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.3), transparent);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
         }
 
-        .photo-card:hover .overlay {
-            height: 25%;
+        .video-card:hover .glow {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .video-card {
+                max-width: 100%;
+                height: 500px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="background-animation" id="particlesContainer"></div>
 
-    <div class="photo-card">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0D0H_9C7V_8lI2A3HjFqW3Z-R-0rV-X2l7A&s" alt="Virat Kohli">
-        <div class="overlay">
-            <div class="text">KING KOHLI</div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="video-card">
+            <!-- Glow Effect -->
+            <div class="glow"></div>
+
+            <!-- Video Container -->
+            <div class="video-container">
+                <img id="kohliPhoto" src="https://static1.squarespace.com/static/5d7fa27ac591f01062106a9f/5dbbb95dfcb9741b8ddd9a1f/6828e50576d2063b43a4a0c7/1748089406929/Virat+Kohli.jpg?format=1500w" alt="Virat Kohli" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+
+            <!-- Gradient Overlay -->
+            <div class="gradient-overlay"></div>
+
+            <!-- Play Button -->
+            <div class="play-button"></div>
+
+            <!-- Content Overlay -->
+            <div class="content-overlay">
+                <h2 class="title">KING KOHLI</h2>
+                <p class="subtitle">Cricket Legend • Batsman</p>
+                <p class="description">The master of chase, delivering excellence with every stroke. A true inspiration to millions worldwide.</p>
+            </div>
         </div>
     </div>
 
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.bottom = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Photo element
+        const kohliPhoto = document.getElementById('kohliPhoto');
+    </script>
 </body>
 </html>
