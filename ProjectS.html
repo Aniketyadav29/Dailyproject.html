@@ -1,1 +1,134 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Cricket Pro</title>
+    <style>
+        body { text-align: center; background-color: #2c3e50; color: white; font-family: sans-serif; }
+        canvas { background-color: #2ecc71; border: 5px solid #27ae60; border-radius: 10px; cursor: crosshair; }
+        .stats { font-size: 24px; margin: 10px; }
+        .controls { color: #bdc3c7; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <h1>Mini Cricket Pro</h1>
+    <div class="stats">Score: <span id="score">0</span> | Status: <span id="status">Ready</span></div>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <div class="controls">Press <strong>SPACE</strong> to Bat!</div>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const scoreEl = document.getElementById("score");
+        const statusEl = document.getElementById("status");
+
+        // Game Variables
+        let score = 0;
+        let ballX = 650; 
+        let ballY = 200;
+        let ballSpeed = 5;
+        let isBallInPlay = false;
+        let batSwing = false;
+        let canSwing = true;
+
+        // Constants
+        const hitZoneX = 100;
+        const hitZoneWidth = 60;
+
+        function drawField() {
+            // Pitch
+            ctx.fillStyle = "#f39c12";
+            ctx.fillRect(0, 180, 600, 40);
+            
+            // Hit Zone Marker
+            ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+            ctx.fillRect(hitZoneX, 170, hitZoneWidth, 60);
+
+            // Batsman (Simple shape)
+            ctx.fillStyle = "#e74c3c";
+            ctx.fillRect(80, 160, 20, 60); 
+
+            // Bat
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            if (batSwing) {
+                ctx.moveTo(100, 160); ctx.lineTo(130, 220); // Swung position
+            } else {
+                ctx.moveTo(100, 160); ctx.lineTo(100, 220); // Ready position
+            }
+            ctx.stroke();
+        }
+
+        function drawBall() {
+            if (isBallInPlay) {
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+                ctx.fillStyle = "red";
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+
+        function update() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawField();
+            drawBall();
+
+            if (isBallInPlay) {
+                ballX -= ballSpeed;
+
+                // Check for Miss (Out)
+                if (ballX < 50) {
+                    gameOver();
+                }
+            } else {
+                // Wait 2 seconds then bowl again
+                setTimeout(() => { if(!isBallInPlay) resetBall(); }, 2000);
+            }
+        }
+
+        function resetBall() {
+            isBallInPlay = true;
+            ballX = 650;
+            ballSpeed = 5 + Math.random() * 5; // Varying speed
+            statusEl.innerText = "Bowling...";
+            statusEl.style.color = "white";
+        }
+
+        function gameOver() {
+            isBallInPlay = false;
+            statusEl.innerText = "OUT! Try Again.";
+            statusEl.style.color = "#ff4757";
+            score = 0;
+            scoreEl.innerText = score;
+        }
+
+        function handleInput(e) {
+            if (e.code === "Space" && canSwing && isBallInPlay) {
+                batSwing = true;
+                canSwing = false;
+
+                // Hit Detection
+                if (ballX >= hitZoneX && ballX <= hitZoneX + hitZoneWidth) {
+                    let points = Math.floor(ballSpeed); 
+                    score += points;
+                    scoreEl.innerText = score;
+                    statusEl.innerText = "HIT! +" + points;
+                    statusEl.style.color = "#2ecc71";
+                    isBallInPlay = false;
+                }
+
+                // Reset bat animation
+                setTimeout(() => { batSwing = false; canSwing = true; }, 300);
+            }
+        }
+
+        window.addEventListener("keydown", handleInput);
+        setInterval(update, 20);
+
+    </script>
+</body>
+</html>
