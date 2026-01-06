@@ -1,122 +1,211 @@
+<!-- Cricket Game  -->
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini Cricket Pro</title>
+    <title>Cricket Pro: Championship</title>
     <style>
-        body { text-align: center; background-color: #2c3e50; color: white; font-family: sans-serif; }
-        canvas { background-color: #2ecc71; border: 5px solid #27ae60; border-radius: 10px; cursor: crosshair; }
-        .stats { font-size: 24px; margin: 10px; }
-        .controls { color: #bdc3c7; font-size: 14px; }
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@900&display=swap');
+        
+        body { 
+            margin: 0; 
+            background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d); 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .ui-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            min-width: 500px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .stat-box { text-align: center; }
+        .label { font-size: 10px; text-transform: uppercase; color: #aaa; margin-bottom: 5px; }
+        .value { font-size: 28px; font-weight: bold; color: #00d2ff; }
+
+        canvas { 
+            background: #27ae60; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 4px solid #fff;
+        }
+
+        .hint { margin-top: 15px; font-size: 14px; opacity: 0.8; letter-spacing: 2px; }
     </style>
 </head>
 <body>
 
-    <h1>Mini Cricket Pro</h1>
-    <div class="stats">Score: <span id="score">0</span> | Status: <span id="status">Ready</span></div>
-    <canvas id="gameCanvas" width="600" height="400"></canvas>
-    <div class="controls">Press <strong>SPACE</strong> to Bat!</div>
+    <div class="ui-container">
+        <div class="stat-box">
+            <div class="label">Score</div>
+            <div id="score" class="value">0</div>
+        </div>
+        <div class="stat-box">
+            <div id="status" style="font-size: 20px; color: #fff;">READY?</div>
+        </div>
+        <div class="stat-box">
+            <div class="label">Best</div>
+            <div id="highScore" class="value">0</div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    
+    <div class="hint">PRESS [ SPACE ] TO SWING</div>
 
     <script>
         const canvas = document.getElementById("gameCanvas");
         const ctx = canvas.getContext("2d");
         const scoreEl = document.getElementById("score");
+        const highEl = document.getElementById("highScore");
         const statusEl = document.getElementById("status");
 
         let score = 0;
-        let ballX = 650; 
-        let ballY = 200;
-        let ballSpeed = 5;
-        let isBallInPlay = false;
-        let batSwing = false;
-        let canSwing = true;
+        let highScore = localStorage.getItem("cricketHigh") || 0;
+        highEl.innerText = highScore;
 
-        const hitZoneX = 100;
-        const hitZoneWidth = 60;
+        let ball = { x: 850, y: 220, speed: 0, active: false, radius: 10 };
+        let bat = { angle: 0, swinging: false };
+        let particles = [];
 
-        function drawField() {
-            ctx.fillStyle = "#f39c12";
-            ctx.fillRect(0, 180, 600, 40);
-            
-            ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
-            ctx.fillRect(hitZoneX, 170, hitZoneWidth, 60);
-
-            ctx.fillStyle = "#e74c3c";
-            ctx.fillRect(80, 160, 20, 60); 
-
-            ctx.strokeStyle = "white";
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            if (batSwing) {
-                ctx.moveTo(100, 160); ctx.lineTo(130, 220);
-            } else {
-                ctx.moveTo(100, 160); ctx.lineTo(100, 220);
+        function createParticles(x, y) {
+            for(let i=0; i<15; i++) {
+                particles.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10,
+                    life: 1.0,
+                    color: `hsl(${Math.random() * 50 + 10}, 100%, 50%)`
+                });
             }
-            ctx.stroke();
         }
 
-        function drawBall() {
-            if (isBallInPlay) {
-                ctx.beginPath();
-                ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
-                ctx.fillStyle = "red";
-                ctx.fill();
-                ctx.closePath();
+        function drawField() {
+            let grass = ctx.createRadialGradient(400, 200, 50, 400, 200, 400);
+            grass.addColorStop(0, "#2ecc71");
+            grass.addColorStop(1, "#27ae60");
+            ctx.fillStyle = grass;
+            ctx.fillRect(0, 0, 800, 400);
+
+            let pitch = ctx.createLinearGradient(0, 180, 0, 260);
+            pitch.addColorStop(0, "#d3a26a");
+            pitch.addColorStop(0.5, "#e67e22");
+            pitch.addColorStop(1, "#d3a26a");
+            ctx.fillStyle = pitch;
+            ctx.fillRect(0, 180, 800, 80);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+            ctx.fillRect(120, 180, 80, 80);
+            
+            ctx.strokeStyle = "rgba(255,255,255,0.5)";
+            ctx.setLineDash([10, 5]);
+            ctx.strokeRect(120, 180, 80, 80);
+            ctx.setLineDash([]);
+        }
+
+        function drawPlayer() {
+            ctx.fillStyle = "#2c3e50";
+            ctx.fillRect(80, 170, 30, 70); 
+            
+            ctx.save();
+            ctx.translate(110, 180);
+            if (bat.swinging) {
+                ctx.rotate(Math.PI / 2.5);
             }
+            ctx.fillStyle = "#795548";
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = "black";
+            ctx.fillRect(0, 0, 12, 60);
+            ctx.restore();
         }
 
         function update() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, 800, 400);
             drawField();
-            drawBall();
+            drawPlayer();
 
-            if (isBallInPlay) {
-                ballX -= ballSpeed;
-                if (ballX < 50) {
-                    gameOver();
+            if (ball.active) {
+                ball.x -= ball.speed;
+                
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI*2);
+                ctx.fillStyle = "#c0392b";
+                ctx.fill();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = "red";
+                ctx.closePath();
+                ctx.shadowBlur = 0;
+
+                if (ball.x < 60) {
+                    ball.active = false;
+                    statusEl.innerText = "OUT!";
+                    statusEl.style.color = "#ff4757";
+                    if (score > highScore) {
+                        highScore = score;
+                        localStorage.setItem("cricketHigh", highScore);
+                        highEl.innerText = highScore;
+                    }
+                    score = 0;
+                    scoreEl.innerText = score;
                 }
             } else {
-                setTimeout(() => { if(!isBallInPlay) resetBall(); }, 2000);
-            }
-        }
-
-        function resetBall() {
-            isBallInPlay = true;
-            ballX = 650;
-            ballSpeed = 5 + Math.random() * 5;
-            statusEl.innerText = "Bowling...";
-            statusEl.style.color = "white";
-        }
-
-        function gameOver() {
-            isBallInPlay = false;
-            statusEl.innerText = "OUT! Try Again.";
-            statusEl.style.color = "#ff4757";
-            score = 0;
-            scoreEl.innerText = score;
-        }
-
-        function handleInput(e) {
-            if (e.code === "Space" && canSwing && isBallInPlay) {
-                batSwing = true;
-                canSwing = false;
-
-                if (ballX >= hitZoneX && ballX <= hitZoneX + hitZoneWidth) {
-                    let points = Math.floor(ballSpeed); 
-                    score += points;
-                    scoreEl.innerText = score;
-                    statusEl.innerText = "HIT! +" + points;
-                    statusEl.style.color = "#2ecc71";
-                    isBallInPlay = false;
+                if (Math.random() < 0.02) {
+                    ball.active = true;
+                    ball.x = 850;
+                    ball.speed = 7 + Math.random() * 8;
+                    statusEl.innerText = "BOWLING...";
+                    statusEl.style.color = "#f1c40f";
                 }
-
-                setTimeout(() => { batSwing = false; canSwing = true; }, 300);
             }
+
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.life -= 0.02;
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life;
+                ctx.fillRect(p.x, p.y, 4, 4);
+                if(p.life <= 0) particles.splice(i, 1);
+            });
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(update);
         }
 
-        window.addEventListener("keydown", handleInput);
-        setInterval(update, 20);
+        window.addEventListener("keydown", (e) => {
+            if (e.code === "Space" && !bat.swinging) {
+                bat.swinging = true;
+                if (ball.active && ball.x >= 120 && ball.x <= 200) {
+                    let run = Math.random() > 0.8 ? 6 : (Math.random() > 0.5 ? 4 : 1);
+                    score += run;
+                    scoreEl.innerText = score;
+                    statusEl.innerText = run + " RUNS!";
+                    statusEl.style.color = "#2ecc71";
+                    createParticles(ball.x, ball.y);
+                    ball.active = false;
+                }
+                setTimeout(() => bat.swinging = false, 200);
+            }
+        });
+
+        update();
     </script>
 </body>
 </html>
