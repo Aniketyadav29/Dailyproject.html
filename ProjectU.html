@@ -1,1 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Innovation | Excellence in Education</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        /* Navigation */
+        nav {
+            background-color: #003366; /* Classic University Blue */
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+        .btn {
+            background-color: #ffcc00;
+            color: #003366;
+            padding: 10px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        /* Content Sections */
+        .container {
+            padding: 3rem 10%;
+            text-align: center;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 250px;
+            margin: 10px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><h2>UNI-TECH</h2></div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Academics</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Campus Life</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Shape Your Future</h1>
+        <p>Empowering students to innovate and lead in a changing world.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </section>
+
+    <div class="container">
+        <h2>Welcome to Our Campus</h2>
+        <p>Founded in 1924, we provide a world-class education with a focus on research, community, and personal growth.</p>
+        
+        <div class="features">
+            <div class="card">
+                <h3>Expert Faculty</h3>
+                <p>Learn from industry leaders and renowned researchers.</p>
+            </div>
+            <div class="card">
+                <h3>Global Programs</h3>
+                <p>Study abroad opportunities in over 50 countries.</p>
+            </div>
+            <div class="card">
+                <h3>Modern Labs</h3>
+                <p>State-of-the-art facilities for STEM and Arts alike.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 University of Innovation. All rights reserved.</p>
+        <p>123 University Ave, Education City | info@unitech.edu</p>
+    </footer>
+
+</body>
+</html>
