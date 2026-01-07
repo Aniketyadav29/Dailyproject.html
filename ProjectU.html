@@ -3,27 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University of Innovation | Excellence in Education</title>
+    <title>BBD Group of Institutions | Education to Envision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        /* Basic Reset */
+        :root {
+            --bbd-blue: #002e63; 
+            --bbd-gold: #ffcc00; 
+            --bbd-dark: #1a1a1a;
+            --light: #f4f7f6;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
-        /* Navigation */
-        nav {
-            background-color: #003366; /* Classic University Blue */
-            color: white;
-            padding: 1rem 5%;
+        body {
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        /* Premium Header */
+        header {
+            position: fixed;
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
+            padding: 15px 8%;
             z-index: 1000;
+            background: rgba(0, 46, 99, 0.95); /* Semi-transparent BBD Blue */
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--bbd-gold);
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--bbd-gold);
         }
 
         nav ul {
@@ -31,23 +55,27 @@
             list-style: none;
         }
 
-        nav ul li {
-            margin-left: 20px;
-        }
+        nav ul li { margin: 0 15px; }
 
         nav ul li a {
             color: white;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
+
+        nav ul li a:hover { color: var(--bbd-gold); }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+            height: 100vh;
+            background: linear-gradient(rgba(0, 46, 99, 0.7), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1523050853064-dbad350c747d?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            height: 60vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -56,95 +84,219 @@
             text-align: center;
         }
 
-        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
-        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: #eee;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+        }
 
         .btn {
-            background-color: #ffcc00;
-            color: #003366;
-            padding: 10px 25px;
+            padding: 12px 30px;
+            border-radius: 4px;
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-        }
-
-        /* Content Sections */
-        .container {
-            padding: 3rem 10%;
-            text-align: center;
-        }
-
-        .features {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .card {
-            flex: 1;
-            min-width: 250px;
-            margin: 10px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            font-weight: 600;
             transition: 0.3s;
+            text-transform: uppercase;
         }
 
-        .card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-primary { background: var(--bbd-gold); color: var(--bbd-blue); }
+        .btn-primary:hover { background: #e6b800; transform: scale(1.05); }
+
+        .btn-secondary { border: 2px solid white; color: white; }
+        .btn-secondary:hover { background: white; color: var(--bbd-blue); }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: white;
+            padding: 50px 10%;
+            text-align: center;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stat-box h2 { color: var(--bbd-blue); font-size: 2.5rem; margin-bottom: 5px; }
+        .stat-box p { color: #666; font-size: 0.9rem; font-weight: 600; }
+
+        /* Courses Section */
+        .departments {
+            padding: 80px 10%;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--bbd-blue);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--bbd-gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.4s;
+            border-top: 5px solid var(--bbd-blue);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .course-card h3 { color: var(--bbd-blue); margin-bottom: 15px; }
 
         /* Footer */
         footer {
-            background-color: #222;
+            background: var(--bbd-blue);
             color: white;
-            padding: 2rem;
+            padding: 60px 10% 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h2 { font-family: 'Playfair Display', serif; margin-bottom: 10px; }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
             text-align: center;
-            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo"><h2>UNI-TECH</h2></div>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Academics</a></li>
-            <li><a href="#">Admissions</a></li>
-            <li><a href="#">Campus Life</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    </nav>
+    <header>
+        <div class="logo">BBD<span>UNIVERSITY</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Admissions</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Placements</a></li>
+                <li><a href="#">Campus</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <section class="hero">
-        <h1>Shape Your Future</h1>
-        <p>Empowering students to innovate and lead in a changing world.</p>
-        <a href="#" class="btn">Apply Now</a>
+        <h1>Transforming Dreams Into Reality</h1>
+        <p>Join BBD Group of Institutions—a legacy of excellence in education, research, and holistic development.</p>
+        <div class="btn-container">
+            <a href="#" class="btn btn-primary">Apply Now 2026</a>
+            <a href="#" class="btn btn-secondary">Download Brochure</a>
+        </div>
     </section>
 
-    <div class="container">
-        <h2>Welcome to Our Campus</h2>
-        <p>Founded in 1924, we provide a world-class education with a focus on research, community, and personal growth.</p>
-        
-        <div class="features">
-            <div class="card">
-                <h3>Expert Faculty</h3>
-                <p>Learn from industry leaders and renowned researchers.</p>
+    <section class="stats-grid">
+        <div class="stat-box">
+            <h2>25+</h2>
+            <p>YEARS OF LEGACY</p>
+        </div>
+        <div class="stat-box">
+            <h2>1000+</h2>
+            <p>PLACEMENTS IN 2025</p>
+        </div>
+        <div class="stat-box">
+            <h2>50+</h2>
+            <p>WORLD CLASS COURSES</p>
+        </div>
+        <div class="stat-box">
+            <h2>30k+</h2>
+            <p>GLOBAL ALUMNI</p>
+        </div>
+    </section>
+
+    <section class="departments">
+        <div class="section-header">
+            <h2>Academic Excellence</h2>
+            <p>Empowering students through industry-aligned curriculum</p>
+        </div>
+        <div class="grid">
+            <div class="course-card">
+                <h3>Engineering</h3>
+                <p>Innovative B.Tech and M.Tech programs in AI, CS, and Mechanical Engineering.</p>
             </div>
-            <div class="card">
-                <h3>Global Programs</h3>
-                <p>Study abroad opportunities in over 50 countries.</p>
+            <div class="course-card">
+                <h3>Management</h3>
+                <p>Top-tier MBA and BBA programs focusing on global leadership and entrepreneurship.</p>
             </div>
-            <div class="card">
-                <h3>Modern Labs</h3>
-                <p>State-of-the-art facilities for STEM and Arts alike.</p>
+            <div class="course-card">
+                <h3>Pharmacy</h3>
+                <p>Advanced pharmaceutical research and clinical practice education.</p>
+            </div>
+            <div class="course-card">
+                <h3>Dental Sciences</h3>
+                <p>Excellence in healthcare education with high-tech clinical facilities.</p>
             </div>
         </div>
-    </div>
+    </section>
 
     <footer>
-        <p>&copy; 2026 University of Innovation. All rights reserved.</p>
-        <p>123 University Ave, Education City | info@unitech.edu</p>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>BBD Group</h2>
+                <p>Lucknow, Uttar Pradesh, India</p>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p>Email: info@bbd.ac.in</p>
+                <p>Helpline: +91 0522 123456</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Babu Banarasi Das Group of Institutions. All Rights Reserved.
+        </div>
     </footer>
 
 </body>
