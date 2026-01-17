@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f7f2;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4a4a;
+        }
 
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            border: 15px solid #fff;
+            outline: 1px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .floral-decoration {
+            font-size: 24px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 50px;
+            color: #b08d57;
+            margin: 10px 0;
+        }
+
+        .ampersand {
+            font-family: 'Great Vibes', cursive;
+            font-size: 30px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .details {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .date {
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .location {
+            font-style: italic;
+        }
+
+        .footer {
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 30px;
+            color: #888;
+        }
+
+        /* Basic Animation */
+        .card {
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="floral-decoration">🌿 💍 🌿</div>
+        
+        <h2>Together with their families</h2>
+        
+        <h1>Jonathan Smith</h1>
+        <span class="ampersand">&</span>
+        <h1>Emily Rose</h1>
+        
+        <div class="details">
+            <p>Request the honor of your presence<br>at the celebration of their marriage</p>
+            
+            <p class="date">SATURDAY, OCTOBER 18, 2026<br>AT 4:00 IN THE AFTERNOON</p>
+            
+            <p class="location">
+                The Grand Willow Estate<br>
+                123 Wedding Lane, Garden City
+            </p>
+        </div>
+
+        <p>Dinner and dancing to follow</p>
+        
+        <div class="footer">
+            PLEASE RSVP BY SEPTEMBER 1ST
+        </div>
+    </div>
+
+</body>
+</html>
